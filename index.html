@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Contador Mensual de Baterías</title>
+<link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjogIkNvbnRhZG9yIE1lbnN1YWwgZGUgQmF0ZXJcdTAwZWRhcyIsICJzaG9ydF9uYW1lIjogIkJhdGVyXHUwMGVkYXMiLCAic3RhcnRfdXJsIjogIi4vIiwgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsICJiYWNrZ3JvdW5kX2NvbG9yIjogIiNmOWY5ZjciLCAidGhlbWVfY29sb3IiOiAiIzJhNzhkNiIsICJpY29ucyI6IFt7InNyYyI6ICJkYXRhOmltYWdlL3BuZztiYXNlNjQsaVZCT1J3MEtHZ29BQUFBTlNVaEVVZ0FBQWdBQUFBSUFDQVlBQUFEMGVOVDZBQUFOMmtsRVFWUjRuTzNkVVhMYnVCWkZVVG1WeWNTWllEeUNaSUt4aDVQM2thY3UyWkZraVFLQkM1eTF2dHN1RWlueWJvS3krdWxBTjg4L1h2K01QZ2FBeWw1L1BUK05Qb1lVRnJvaEF4NWdYd0toSFF1NWtXRVBVSU1vMk1haTNjakFCNWlESUxpTlJickMwQWVZbXhpNHpNSjhZT2dEckVrTXZHY3hEb1krUUJveEVCNEFCajlBdHVRUWlEdHhReCtBYzlKaUlPWmtEWDRBYnBFU0FzdWZwTUVQd0Jhcmg4Q3lKMmZ3QTlEQ3FpR3czRWtaL0FEc1liVVFXT1prREg0QWVsZ2xCTDZNUG9BV0RIOEFlbGxsNWt4ZE1hdjhJd0F3cDVsM0E2WThjSU1mZ0VwbURJSHBYZ0VZL2dCVU0rTnNtaW9BWmx4Z0FETE1OcU9tMkxLWWJWRUJ5RGJESzRIeU93Q0dQd0N6bVdGMmxRNkFHUllRQU02cFBzTktibEZVWHpRQXVFZkZWd0xsZGdBTWZ3QldVM0cybFFxQWlnc0VBQzFVbTNGbEFxRGF3Z0JBYTVWbVhZa0FxTFFnQUxDbktqTnZlQUJVV1FnQTZLWEM3QnNhQUJVV0FBQkdHRDBEaHdYQTZCTUhnTkZHenNJaEFXRDRBOEJmbzJaaTl3QXcvQUhndlJHenNXc0FHUDRBY0Y3dkdka3RBQXgvQUxpdTU2enNFZ0NHUHdEY3B0Zk0zRDBBREg4QXVFK1AyYmxyQUJqK0FMRE4zak4wdHdBdy9BSGdNWHZPMHVGZkJRd0E5TGRMQUhqNkI0QTI5cHFwelFQQThBZUF0dmFZclUwRHdQQUhnSDIwbnJFK0F3QUFnWm9GZ0tkL0FOaFh5MW5iSkFBTWZ3RG9vOVhNZlRnQURIOEE2S3ZGN1BVWkFBQUk5RkFBZVBvSGdERWVuY0YyQUFBZzBPWUE4UFFQQUdNOU1vczNCWURoRHdBMWJKM0pYZ0VBUUtDN0E4RFRQd0RVc21VMjJ3RUFnRUIzQllDbmZ3Q282ZDRaYlFjQUFBTGRIQUNlL2dHZ3RudG10UjBBQUFoMFV3QjQrZ2VBT2R3NnMrMEFBRUNnVHdQQTB6OEF6T1dXMlcwSEFBQUNDUUFBQ0hRMUFHei9BOENjUHB2aGRnQUFJTkRGQVBEMER3Qnp1emJMN1FBQVFDQUJBQUNCemdhQTdYOEFXTU9sbVc0SEFBQUNDUUFBQ1BSUEFOaitCNEMxbkp2dGRnQUFJSkFBQUlCQTd3TEE5ajhBck9uampMY0RBQUNCQkFBQUJCSUFBQkRvdndEdy9oOEExblk2NiswQUFFQWdBUUFBZ1FRQUFBUVNBQUFRNk12aDRBT0FBSkRpT1BQdEFBQkFJQUVBQUlFRUFBQUVFZ0FBRUVnQUFFQWdBUUFBZ1FRQUFBUjY4aDBBQUpESERnQUFCQklBQUJCSUFBQkFJQUVBQUlFRUFBQUVFZ0FBRUVnQUFFQWdBUUFBZ1FRQUFBUVNBQUFRU0FBQVFDQUJBQUNCQkFBQUJCSUFBQkJJQUFCQUlBRUFBSUVFQUFBRUVnQUFFRWdBQUVBZ0FRQUFnUVFBQUFRU0FBQVFTQUFBUUNBQkFBQ0JCQUFBQkJJQUFCQklBQUJBSUFFQUFJRUVBQUFFRWdBQUVFZ0FBRUFnQVFBQWdRUUFBQVFTQUFBUVNBQUFRQ0FCQUFDQkJBQUFCQklBQUJCSUFBQkFJQUVBQUlFRUFBQUVFZ0FBRUVnQUFFQWdBUUFBZ1FRQUFBUVNBQUFRU0FBQVFDQUJBQUNCQkFBQUJCSUFBQkJJQUFCQUlBRUFBSUVFQUFBRUVnQUFFRWdBQUVBZ0FRQUFnUVFBQUFRU0FBQVFTQUFBUUNBQkFBQ0JCQUFBQkJJQUFCQklBQUJBSUFFQUFJRUVBQUFFRWdBQUVFZ0FBRUFnQVFBQWdRUUFBQVFTQUFBUVNBQUFRQ0FCQUFDQkJBQUFCQklBQUJCSUFBQkFJQUVBQUlFRUFBQUVFZ0FBRUVnQUFFQWdBUUFBZ1FRQUFBUVNBQUFRU0FBQVFDQUJBQUNCdm80K0FPNzMrK2UzMFljQUZQYjk1VzMwSVRDQnArY2ZyMzlHSHdTZk0vU0JMY1FBbHdpQXdneDlvQ1V4d0NtZkFTaks4QWRhYzEvaGxCMkFZbHlnUUE5MkE3QURVSWpoRC9UaWZvTUFLTUxGQ1BUbXZwTk5BQlRnSWdSR2NmL0pKUUFHYy9FQm83a1BaUklBQTdub2dDcmNqL0lJQUFBSUpBQUdVZHRBTmU1TFdRVEFBQzR5b0NyM3B4d0NBQUFDK2I4QlRzdzNlUUduUEwxekQxOEYzRm1MQzlUZ0I2NXhuK0VXZGdBbTRvSUVibkc4VjlnUjRCcWZBUUNBUUFLZ28wZHEzTk0vY0s5SDdodDJEOVluQUFBZ2tNOEFUR0JyeGM5VzhEMTJPYXpKdjZ6SjJyNi92RTMzYjB3ZkFtQkJzMTdzeCtQZTR3WnZUUzcvN3Ruc3VTYVF4Q3VBeGN4NlV6L1YraHlzeWY2L2I0UVZ6Z0ZHRWdBTFdlbUcyT3Bjck1sK3Y2ZUNsYzRGZWhNQWkxanhSdmpvT1ZtVDlqOWYwWXJuQkQwSUFBQUlKQUFXc1BJVDBOWnpzeWJ0Zm00R0s1OGI3RVVBQUVBZ0FRQUFnUVFBQUFRU0FBQVFTQUFBUUNBQkFBQ0JCQUFBQkJJQUFCQklBQUJBSUFFQUFJRUVBQUFFRWdBQUVFZ0FBRUFnQVFBQWdRUUFBQVFTQUFBUVNBQUFRQ0FCQUFDQkJBQUFCQklBQUJCSUFBQkFJQUVBQUlFRUFBQUUranI2QUFDWXgrK2YzMjcrYjcrL3ZPMTRKRHhLQUFEd3FYc0cvOGVmRVFJMWVRVUF3RlZiaG4vTG4yY2ZBZ0NBaTFvTmJ4RlFqd0FBNEt6V1Exc0UxQ0lBQUNDUUFBQ2dHN3NBZFFnQUFBZ2tBQUFna0FBQWdFQUNBQUFDQ1FBQUNDUUFBQ0NRQUFDQVFBSUFBQUlKQUFBSUpBQUFJSkFBQUlCQUFnQUFBZ2tBQUFna0FBQWdrQUFBZ0VBQ0FBQUNDUUFBQ0NRQUFDQ1FBQUNBUUFJQUFBSUpBQUFJSkFBQUlKQUFBSUJBQWdBQUFna0FBQWdrQUFBZ2tBQUFnRUFDQUFBQ0NRQUFDQ1FBQUNDUUFBQ0FRQUlBQUFJSkFBQUlKQUFBSUpBQUFJQkFBZ0FBQWdrQUFBZ2tBQUFna0FBQWdFQUNBQUFDQ1FBQUNDUUFBQ0NRQUFDQVFBSUFBQUlKQUFBSUpBQUFJSkFBQUlCQUFnQUFBZ2tBQUxyNS92STIraEQ0UHdFQUFJRUVBQUJudFg1YTkvUmZpd0FBNEtKV1E5dndyMGNBQUhEVm84UGI4Sy9wNitnREFLQys0eEQvL2ZQYjNUOURUUUlBZ0pzWjZ1dndDZ0FBQWdrQUFBZ2tBQUFna0FBQWdFQUNBQUFDQ1FBQUNDUUFBQ0NRQUFDQVFBSUFBQUlKQUFBSUpBQUFJSkFBQUlCQUFnQUFBZ2tBQUFna0FBQWdrQUFBZ0VBQ0FBQUNDUUFBQ0NRQUFDQ1FBQUNBUUFJQUFBSUpBQUFJSkFBQUlKQUFXTUQzbDdmUmg3Q2JyZWRtVGRyOTNBeFdQamZZaXdBQWdFQUNZQkVyUGdFOWVrN1dwUDNQVjdUaU9VRVBBbUFoSzkwSVc1MkxOZG52OTFTdzBybEFid0pnTVN2Y0VGdWZnelhaLy9lTnNNSTV3RWhmUng4QTdSMXZqTDkvZmh0OEpQZlo4NFp1VFM3L2Jtc0NtWjZlZjd6K0dYMFFLUjY1MGJycEFWdTQ3M0NKVndBQUVFZ0FkUFJJVGMrMlRRdU01K21mYXdRQUFBVHlJY0NKSEd0ZW1RUFgyREhrRmo0RU9FQ3JpMU1JQUtmY1c3aUhIWUNKcVh3QXR2SVpBQUFJSkFBR3NMMEdWT1grbEVNQURPSWlBNnB4WDhvaUFBQWdrQUFZU0cwRFZiZ2Y1UkVBZzdub2dOSGNoeklKZ0FKY2ZNQW83ais1QkVBUkxrS2dOL2VkYkFLZ0VCY2owSXY3RGI0S3VDamY4Z2Zzd2VEbnlBNUFVUzVTb0RYM0ZVN1pBWmlFSFFGZ0MwT2ZTd1RBaE1RQWNJMmh6eTBFQUFBRThoa0FBQWdrQUFBZ2tBQUFnRUFDQUFBQ0NRQUFDQ1FBQUNDUUFBQ0FRQUlBQUFJSkFBQUlKQUFBSUpBQUFJQkFBZ0FBQWdrQUFBZ2tBQUFna0FBQWdFQUNBQUFDQ1FBQUNDUUFBQ0NRQUFDQVFBSUFBQUlKQUFBSUpBQUFJSkFBQUlCQUFnQUFBZ2tBQUFna0FBQWdrQUFBZ0VBQ0FBQUNDUUFBQ0NRQUFDQ1FBQUNBUUFJQUFBSUpBQUFJSkFBQUlKQUFBSUJBQWdBQUFna0FBQWdrQUFBZ2tBQUFnRUFDQUFBQ0NRQUFDQ1FBQUNDUUFBQ0FRQUlBQUFJSkFBQUlKQUFBSUpBQUFJQkFBZ0FBQWdrQUFBZ2tBQUFna0FBQWdFQUNBQUFDQ1FBQUNDUUFBQ0NRQUFDQVFBSUFBQUlKQUFBSUpBQUFJSkFBQUlCQUFnQUFBZ2tBQUFna0FBQWdrQUFBZ0VBQ0FBQUNDUUFBQ0NRQUFDQ1FBQUNBUUFJQUFBSUpBQUFJSkFBQUlKQUFBSUJBQWdBQUFna0FBQWdrQUFBZ2tBQUFnRUFDQUFBQ0NRQUFDQ1FBQUNDUUFBQ0FRQUlBQUFJSkFBQUlKQUFBSUpBQUFJQkFYMTUvUFQrTlBnZ0FvSi9YWDg5UGRnQUFJSkFBQUlCQUFnQUFBZ2tBQUFna0FBQWdrQUFBZ0VBQ0FBQUNmVGtjL3Y0OTRPZ0RBUUQyZDV6NWRnQUFJSkFBQUlCQUFnQUFBZ2tBQUFqMFh3RDRJQ0FBck8xMDF0c0JBSUJBQWdBQUFna0FBQWowTGdCOERnQUExdlJ4eHRzQkFJQkFBZ0FBQXYwVEFGNERBTUJhenMxMk93QUFFRWdBQUVDZ3N3SGdOUUFBck9IU1RMY0RBQUNCQkFBQUJMb1lBRjREQU1EY3JzMXlPd0FBRU9ocUFOZ0ZBSUE1ZlRiRDdRQUFRQ0FCQUFDQlBnMEFyd0VBWUM2M3pHNDdBQUFRNktZQXNBc0FBSE80ZFdiYkFRQ0FRRGNIZ0YwQUFLanRubGx0QndBQUF0MFZBSFlCQUtDbWUyZTBIUUFBQ0hSM0FOZ0ZBSUJhdHN4bU93QUFFR2hUQU5nRkFJQWF0czdrelRzQUlnQUF4bnBrRm5zRkFBQ0JIZ29BdXdBQU1NYWpNOWdPQUFBRWVqZ0E3QUlBUUY4dFptK1RIUUFSQUFCOXRKcTV6VjRCaUFBQTJGZkxXZXN6QUFBUXFHa0EyQVVBZ0gyMG5ySE5kd0JFQUFDMHRjZHMzZVVWZ0FnQWdEYjJtcWsrQXdBQWdYWUxBTHNBQVBDWVBXZnByanNBSWdBQXR0bDdodTcrQ2tBRUFNQjllc3pPTHA4QkVBRUFjSnRlTTdQYmh3QkZBQUJjMTNOV2R2MHJBQkVBQU9mMW5wSGQvd3hRQkFEQWV5Tm00NUR2QVJBQkFQRFhxSms0N0l1QVJBQUE2VWJPd3FIZkJDZ0NBRWcxZWdZTy95cmcwUXNBQUwxVm1IM0RBK0J3cUxFUUFOQkRsWmxYSWdBT2h6b0xBZ0I3cVRUcnlnVEE0VkJyWVFDZ3BXb3pybFFBSEE3MUZnZ0FIbFZ4dHBVN29GUFBQMTcvakQ0R0FOaXE0dUEvS3JjRGNLcnl3Z0hBTmRWbldPa0FPQnpxTHlBQWZEVEQ3Q3AvZ0tlOEVnQ2dzaGtHLzFINUhZQlRNeTBzQUZsbW0xRlRCY0RoTU44Q0E3QytHV2ZUZEFkOHlpc0JBRWFhY2ZBZlRYdmdwNFFBQUQzTlBQaVBwbnNGY000Sy94QUF6R0dWbWJQRVNaeXlHd0RBSGxZWi9FZExuY3dwSVFCQUM2c04vcU1sVCtxVUVBQmdpMVVILzlIU0ozZEtDQUJ3aTlVSC8xSEVTWjRTQWdDY2t6TDRqNkpPOWlNeEFKQXRiZWlmaWozeFUwSUFJRXZ5NEQrS1g0Q1B4QURBbWd6OTl5ekdGV0lBWUc2Ry9tVVc1a1ppQUdBT2h2NXRMTkpHZ2dDZ0JnTi9HNHZXa0NnQTJKZGgzNDZGN0VnZ0FGeG53UGZ6UDZwRStiTlZPQU5tQUFBQUFFbEZUa1N1UW1DQyIsICJzaXplcyI6ICI1MTJ4NTEyIiwgInR5cGUiOiAiaW1hZ2UvcG5nIiwgInB1cnBvc2UiOiAiYW55IG1hc2thYmxlIn1dfQ==">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYAAAD0eNT6AAAN2klEQVR4nO3dUXLbuBZFUTmVycSZYDyCZIKxh5P3kacu2ZFkiQKBC5y1vtsuEinyboKy+ulAN88/Xv+MPgaAyl5/PT+NPoYUFrohAx5gXwKhHQu5kWEPUIMo2Mai3cjAB5iDILiNRbrC0AeYmxi4zMJ8YOgDrEkMvGcxDoY+QBoxEB4ABj9AtuQQiDtxQx+Ac9JiIOZkDX4AbpESAsufpMEPwBarh8CyJ2fwA9DCqiGw3EkZ/ADsYbUQWOZkDH4AelglBL6MPoAWDH8Aelll5kxdMav8IwAwp5l3A6Y8cIMfgEpmDIHpXgEY/gBUM+NsmioAZlxgADLMNqOm2LKYbVEByDbDK4HyOwCGPwCzmWF2lQ6AGRYQAM6pPsNKblFUXzQAuEfFVwLldgAMfwBWU3G2lQqAigsEAC1Um3FlAqDawgBAa5VmXYkAqLQgALCnKjNveABUWQgA6KXC7BsaABUWAABGGD0DhwXA6BMHgNFGzsIhAWD4A8Bfo2Zi9wAw/AHgvRGzsWsAGP4AcF7vGdktAAx/ALiu56zsEgCGPwDcptfM3D0ADH8AuE+P2blrABj+ALDN3jN0twAw/AHgMXvO0uFfBQwA9LdLAHj6B4A29pqpzQPA8AeAtvaYrU0DwPAHgH20nrE+AwAAgZoFgKd/ANhXy1nbJAAMfwDoo9XMfTgADH8A6KvF7PUZAAAI9FAAePoHgDEencF2AAAg0OYA8PQPAGM9Mos3BYDhDwA1bJ3JXgEAQKC7A8DTPwDUsmU22wEAgEB3BYCnfwCo6d4ZbQcAAALdHACe/gGgtntmtR0AAAh0UwB4+geAOdw6s+0AAECgTwPA0z8AzOWW2W0HAAACCQAACHQ1AGz/A8CcPpvhdgAAINDFAPD0DwBzuzbL7QAAQCABAACBzgaA7X8AWMOlmW4HAAACCQAACPRPANj+B4C1nJvtdgAAIJAAAIBA7wLA9j8ArOnjjLcDAACBBAAABBIAABDovwDw/h8A1nY66+0AAEAgAQAAgQQAAAQSAAAQ6Mvh4AOAAJDiOPPtAABAIAEAAIEEAAAEEgAAEEgAAEAgAQAAgQQAAAR68h0AAJDHDgAABBIAABBIAABAIAEAAIEEAAAEEgAAEEgAAEAgAQAAgQQAAAQSAAAQSAAAQCABAACBBAAABBIAABBIAABAIAEAAIEEAAAEEgAAEEgAAEAgAQAAgQQAAAQSAAAQSAAAQCABAACBBAAABBIAABBIAABAIAEAAIEEAAAEEgAAEEgAAEAgAQAAgQQAAAQSAAAQSAAAQCABAACBBAAABBIAABBIAABAIAEAAIEEAAAEEgAAEEgAAEAgAQAAgQQAAAQSAAAQSAAAQCABAACBBAAABBIAABBIAABAIAEAAIEEAAAEEgAAEEgAAEAgAQAAgQQAAAQSAAAQSAAAQCABAACBBAAABBIAABBIAABAIAEAAIEEAAAEEgAAEEgAAEAgAQAAgQQAAAQSAAAQSAAAQCABAACBBAAABBIAABBIAABAIAEAAIEEAAAEEgAAEEgAAEAgAQAAgQQAAAQSAAAQSAAAQCABAACBvo4+AO73++e30YcAFPb95W30ITCBp+cfr39GHwSfM/SBLcQAlwiAwgx9oCUxwCmfASjK8Adac1/hlB2AYlygQA92A7ADUIjhD/TifoMAKMLFCPTmvpNNABTgIgRGcf/JJQAGc/EBo7kPZRIAA7nogCrcj/IIAAAIJAAGUdtANe5LWQTAAC4yoCr3pxwCAAAC+b8BTsw3eQGnPL1zD18F3FmLC9TgB65xn+EWdgAm4oIEbnG8V9gR4BqfAQCAQAKgo0dq3NM/cK9H7ht2D9YnAAAgkM8ATGBrxc9W8D12OazJv6zJ2r6/vE33b0wfAmBBs17sx+Pe4wZvTS7/7tnsuSaQxCuAxcx6Uz/V+hysyf6/b4QVzgFGEgALWemG2OpcrMl+v6eClc4FehMAi1jxRvjoOVmT9j9f0YrnBD0IAAAIJAAWsPIT0NZzsybtfm4GK58b7EUAAEAgAQAAgQQAAAQSAAAQSAAAQCABAACBBAAABBIAABBIAABAIAEAAIEEAAAEEgAAEEgAAEAgAQAAgQQAAAQSAAAQSAAAQCABAACBBAAABBIAABBIAABAIAEAAIEEAAAE+jr6AACYx++f327+b7+/vO14JDxKAADwqXsG/8efEQI1eQUAwFVbhn/Ln2cfAgCAi1oNbxFQjwAA4KzWQ1sE1CIAACCQAACgG7sAdQgAAAgkAAAgkAAAgEACAAACCQAACCQAACCQAACAQAIAAAIJAAAIJAAAIJAAAIBAAgAAAgkAAAgkAAAgkAAAgEACAAACCQAACCQAACCQAACAQAIAAAIJAAAIJAAAIJAAAIBAAgAAAgkAAAgkAAAgkAAAgEACAAACCQAACCQAACCQAACAQAIAAAIJAAAIJAAAIJAAAIBAAgAAAgkAAAgkAAAgkAAAgEACAAACCQAACCQAACCQAACAQAIAAAIJAAAIJAAAIJAAAIBAAgAAAgkAALr5/vI2+hD4PwEAAIEEAABntX5a9/RfiwAA4KJWQ9vwr0cAAHDVo8Pb8K/p6+gDAKC+4xD//fPb3T9DTQIAgJsZ6uvwCgAAAgkAAAgkAAAgkAAAgEACAAACCQAACCQAACCQAACAQAIAAAIJAAAIJAAAIJAAAIBAAgAAAgkAAAgkAAAgkAAAgEACAAACCQAACCQAACCQAACAQAIAAAIJAAAIJAAAIJAAWMD3l7fRh7CbredmTdr93AxWPjfYiwAAgEACYBErPgE9ek7WpP3PV7TiOUEPAmAhK90IW52LNdnv91Sw0rlAbwJgMSvcEFufgzXZ//eNsMI5wEhfRx8A7R1vjL9/fht8JPfZ84ZuTS7/bmsCmZ6ef7z+GX0QKR650brpAVu473CJVwAAEEgAdPRITc+2TQuM5+mfawQAAATyIcCJHGtemQPX2DHkFj4EOECri1MIAKfcW7iHHYCJqXwAtvIZAAAIJAAGsL0GVOX+lEMADOIiA6pxX8oiAAAgkAAYSG0DVbgf5REAg7nogNHchzIJgAJcfMAo7j+5BEARLkKgN/edbAKgEBcj0Iv7Db4KuCjf8gfsweDnyA5AUS5SoDX3FU7ZAZiEHQFgC0OfSwTAhMQAcI2hzy0EAAAE8hkAAAgkAAAgkAAAgEACAAACCQAACCQAACCQAACAQAIAAAIJAAAIJAAAIJAAAIBAAgAAAgkAAAgkAAAgkAAAgEACAAACCQAACCQAACCQAACAQAIAAAIJAAAIJAAAIJAAAIBAAgAAAgkAAAgkAAAgkAAAgEACAAACCQAACCQAACCQAACAQAIAAAIJAAAIJAAAIJAAAIBAAgAAAgkAAAgkAAAgkAAAgEACAAACCQAACCQAACCQAACAQAIAAAIJAAAIJAAAIJAAAIBAAgAAAgkAAAgkAAAgkAAAgEACAAACCQAACCQAACCQAACAQAIAAAIJAAAIJAAAIJAAAIBAAgAAAgkAAAgkAAAgkAAAgEACAAACCQAACCQAACCQAACAQAIAAAIJAAAIJAAAIJAAAIBAAgAAAgkAAAgkAAAgkAAAgEACAAACCQAACCQAACCQAACAQAIAAAIJAAAIJAAAIJAAAIBAX15/PT+NPggAoJ/XX89PdgAAIJAAAIBAAgAAAgkAAAgkAAAgkAAAgEACAAACfTkc/v494OgDAQD2d5z5dgAAIJAAAIBAAgAAAgkAAAj0XwD4ICAArO101tsBAIBAAgAAAgkAAAj0LgB8DgAA1vRxxtsBAIBAAgAAAv0TAF4DAMBazs12OwAAEEgAAECgswHgNQAArOHSTLcDAACBBAAABLoYAF4DAMDcrs1yOwAAEOhqANgFAIA5fTbD7QAAQCABAACBPg0ArwEAYC63zG47AAAQ6KYAsAsAAHO4dWbbAQCAQDcHgF0AAKjtnlltBwAAAt0VAHYBAKCme2e0HQAACHR3ANgFAIBatsxmOwAAEGhTANgFAIAats7kzTsAIgAAxnpkFnsFAACBHgoAuwAAMMajM9gOAAAEejgA7AIAQF8tZm+THQARAAB9tJq5zV4BiAAA2FfLWeszAAAQqGkA2AUAgH20nrHNdwBEAAC0tcds3eUVgAgAgDb2mqk+AwAAgXYLALsAAPCYPWfprjsAIgAAttl7hu7+CkAEAMB9eszOLp8BEAEAcJteM7PbhwBFAABc13NWdv0rABEAAOf1npHd/wxQBADAeyNm45DvARABAPDXqJk47IuARAAA6UbOwqHfBCgCAEg1egYO/yrg0QsAAL1VmH3DA+BwqLEQANBDlZlXIgAOhzoLAgB7qTTrygTA4VBrYQCgpWozrlQAHA71FggAHlVxtpU7oFPPP17/jD4GANiq4uA/KrcDcKrywgHANdVnWOkAOBzqLyAAfDTD7Cp/gKe8EgCgshkG/1H5HYBTMy0sAFlmm1FTBcDhMN8CA7C+GWfTdAd8yisBAEaacfAfTXvgp4QAAD3NPPiPpnsFcM4K/xAAzGGVmbPESZyyGwDAHlYZ/EdLncwpIQBAC6sN/qMlT+qUEABgi1UH/9HSJ3dKCABwi9UH/1HESZ4SAgCckzL4j6JO9iMxAJAtbeifij3xU0IAIEvy4D+KX4CPxADAmgz99yzGFWIAYG6G/mUW5kZiAGAOhv5tLNJGggCgBgN/G4vWkCgA2Jdh346F7EggAFxnwPfzP6pE+bNVOANmAAAAAElFTkSuQmCC">
+<link rel="icon" href="data:image/png;base64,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">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Baterías">
+<meta name="theme-color" content="#2a78d6">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+  :root{
+    color-scheme: light;
+    --surface-1:#fcfcfb; --surface-2:#f2f1ee; --page:#f9f9f7;
+    --text-primary:#0b0b0b; --text-secondary:#52514e; --muted:#898781;
+    --gridline:#e1e0d9; --baseline:#c3c2b7; --border:rgba(11,11,11,0.10);
+    --good:#0ca30c; --critical:#d03b3b;
+    --blue:#2a78d6; --orange:#eb6834; --aqua:#1baf7a; --yellow:#eda100;
+    --blue-seq:#2a78d6; --orange-seq:#eb6834;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      color-scheme: dark;
+      --surface-1:#1a1a19; --surface-2:#222221; --page:#0d0d0d;
+      --text-primary:#ffffff; --text-secondary:#c3c2b7; --muted:#898781;
+      --gridline:#2c2c2a; --baseline:#383835; --border:rgba(255,255,255,0.10);
+      --good:#0ca30c; --critical:#e66767;
+      --blue:#3987e5; --orange:#d95926; --aqua:#199e70; --yellow:#c98500;
+      --blue-seq:#3987e5; --orange-seq:#d95926;
+    }
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--page); color:var(--text-primary);
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .wrap{max-width:520px; margin:0 auto; padding:calc(14px + env(safe-area-inset-top)) 14px calc(90px + env(safe-area-inset-bottom));}
+  .topbar{display:flex; align-items:center; justify-content:space-between; padding:4px 2px 14px;}
+  .topbar h1{font-size:18px; margin:0;}
+  .gear-btn{
+    width:38px; height:38px; border-radius:10px; border:1px solid var(--border);
+    background:var(--surface-2); color:var(--text-primary); font-size:18px; cursor:pointer;
+  }
+  .card{
+    background:var(--surface-1); border:1px solid var(--border);
+    border-radius:14px; padding:16px; margin-bottom:14px;
+  }
+  .card h2{font-size:15px; margin:0 0 12px; color:var(--text-primary);}
+  .card h2 .sub{color:var(--muted); font-weight:400; font-size:12px; display:block; margin-top:2px;}
+  label{display:block; font-size:12px; color:var(--text-secondary); margin:0 0 6px; font-weight:600;}
+  select, input[type=date], input[type=number]{
+    width:100%; font-size:16px; padding:12px 10px; border-radius:10px;
+    border:1px solid var(--border); background:var(--surface-2); color:var(--text-primary);
+  }
+  .field{margin-bottom:14px;}
+  .brand-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px;}
+  .brand-btn{
+    padding:14px 8px; border-radius:12px; border:2px solid var(--border);
+    background:var(--surface-2); color:var(--text-primary); font-size:14px; font-weight:700;
+    cursor:pointer; text-align:center; display:flex; align-items:center; justify-content:center; gap:8px;
+  }
+  .brand-btn .dot{width:10px; height:10px; border-radius:50%; flex:0 0 auto;}
+  .brand-btn.active{border-color: var(--brand-color); background: color-mix(in srgb, var(--brand-color) 14%, var(--surface-1));}
+  .qty-row{display:flex; align-items:stretch; gap:8px;}
+  .qty-row button{
+    width:48px; border-radius:10px; border:1px solid var(--border); background:var(--surface-2);
+    color:var(--text-primary); font-size:20px; font-weight:700; cursor:pointer;
+  }
+  .qty-row input{text-align:center; font-weight:700;}
+  .code-help{font-size:12px; color:var(--muted); margin-top:6px; min-height:16px;}
+  .btn{
+    width:100%; padding:14px; border-radius:12px; border:none; font-size:15px; font-weight:700;
+    cursor:pointer; color:#fff;
+  }
+  .btn.primary{background:var(--blue);}
+  .btn.secondary{background:var(--surface-2); color:var(--text-primary); border:1px solid var(--border);}
+  .btn.ghost{background:transparent; color:var(--text-secondary); border:1px dashed var(--border);}
+  .btn.small{padding:9px 12px; font-size:13px; width:auto;}
+  .row2{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+  .banner{
+    background: color-mix(in srgb, var(--critical) 12%, var(--surface-1));
+    border:1px solid var(--critical); color:var(--text-primary);
+    padding:10px 12px; border-radius:10px; font-size:13px; margin-bottom:14px;
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+  }
+  .banner b{color:var(--critical);}
+  .month-nav{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px;}
+  .month-nav button{
+    width:40px; height:40px; border-radius:10px; border:1px solid var(--border);
+    background:var(--surface-2); color:var(--text-primary); font-size:16px; cursor:pointer;
+  }
+  .month-nav .label{font-size:16px; font-weight:700; text-transform:capitalize;}
+  .total-line{display:flex; justify-content:space-between; align-items:baseline; padding-top:10px; margin-top:10px; border-top:1px solid var(--gridline);}
+  .total-line b{font-size:22px;}
+  .empty{color:var(--muted); font-size:13px; text-align:center; padding:18px 0;}
+  .bar-row{margin-bottom:10px;}
+  .bar-row .bar-label{display:flex; justify-content:space-between; font-size:12px; margin-bottom:4px;}
+  .bar-row .bar-label b{font-variant-numeric:tabular-nums;}
+  .bar-track{background:var(--surface-2); border-radius:4px; height:14px; overflow:hidden;}
+  .bar-fill{height:100%; border-radius:4px; min-width:4px;}
+  .tag{display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:700; color:var(--text-primary);}
+  .tag .dot{width:9px; height:9px; border-radius:50%;}
+  .entry-row{display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-top:1px solid var(--gridline); gap:8px;}
+  .entry-row .info{font-size:12px; color:var(--text-secondary);}
+  .entry-row .info b{color:var(--text-primary); font-size:13px;}
+  .del-btn{background:none; border:none; color:var(--critical); font-size:12px; cursor:pointer; padding:6px 8px; font-weight:700;}
+  details summary{cursor:pointer; font-size:13px; font-weight:700; color:var(--text-secondary); padding:2px 0; list-style:none;}
+  details summary::-webkit-details-marker{display:none;}
+  .actions-bar{position:sticky; bottom:0; background:linear-gradient(180deg, transparent, var(--page) 30%); padding:10px 0 0; margin-top:6px;}
+  .actions-bar .btn{margin-bottom:8px;}
+  input[type=file]{font-size:12px; color:var(--text-secondary);}
+  .brand-acc{border:1px solid var(--border); border-radius:12px; margin-bottom:8px; overflow:hidden;}
+  .brand-acc-header{
+    width:100%; display:flex; align-items:center; justify-content:space-between;
+    padding:12px 14px; background:var(--surface-2); border:none; cursor:pointer; text-align:left;
+  }
+  .brand-acc-header .acc-right{display:flex; align-items:center; gap:10px;}
+  .brand-acc-header .acc-right b{font-size:15px; font-variant-numeric:tabular-nums;}
+  .brand-acc-header .chevron{color:var(--muted); font-size:13px;}
+  .brand-acc-body{padding:12px 14px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <h1>🔋 Contador de Baterías</h1>
+    <button type="button" class="gear-btn no-print" onclick="toggleSettings()">⚙</button>
+  </div>
+
+  <div id="settingsPanel" class="card no-print" style="display:none;">
+    <h2>Ajustes</h2>
+    <p style="font-size:13px; color:var(--text-secondary); line-height:1.6; margin-top:-4px;">☁️ Los datos se guardan en la nube y se sincronizan solos entre los celulares donde abras esta misma app.</p>
+    <details>
+      <summary>📲 Cómo instalar esta app en tu celular</summary>
+      <div style="margin-top:12px; font-size:13px; color:var(--text-secondary); line-height:1.6;">
+        <p><b>iPhone (Safari):</b> tocá el botón de compartir y elegí "Agregar a pantalla de inicio".</p>
+        <p><b>Android (Chrome):</b> tocá los tres puntitos y elegí "Agregar a pantalla de inicio" o "Instalar aplicación".</p>
+      </div>
+    </details>
+    <button class="btn secondary" style="margin-top:12px;" onclick="exportJSON()">⬇ Descargar respaldo (.json)</button>
+    <details style="margin-top:12px;">
+      <summary>📂 Subir un respaldo viejo a la nube (.json)</summary>
+      <div style="margin-top:12px;">
+        <input type="file" id="importFile" accept="application/json">
+        <p class="code-help">Usalo una sola vez para migrar datos que tenías guardados antes en el celular.</p>
+      </div>
+    </details>
+  </div>
+
+  <div id="purgeBanner" class="banner no-print" style="display:none; border-color:var(--muted); background:var(--surface-2);">
+    <span id="purgeBannerText"></span>
+  </div>
+
+  <div id="errorNote" class="banner no-print" style="display:none; border-color:var(--critical);">
+    <span>No se pudo conectar con la nube. Revisá tu conexión a internet.</span>
+  </div>
+
+  <div id="loadingNote" class="empty" style="display:none;">Cargando datos de la nube…</div>
+
+  <div class="card no-print">
+    <h2>Nueva venta</h2>
+
+    <label>Marca</label>
+    <div class="brand-grid" id="brandGrid"></div>
+
+    <div class="field">
+      <label>Código de batería</label>
+      <select id="codeSelect" disabled><option>Elegí una marca primero</option></select>
+      <div class="code-help" id="codeHelp"></div>
+    </div>
+
+    <div class="row2">
+      <div class="field">
+        <label>Cantidad</label>
+        <div class="qty-row">
+          <button type="button" onclick="stepQty(-1)">−</button>
+          <input type="number" id="qtyInput" value="1" min="1" step="1">
+          <button type="button" onclick="stepQty(1)">+</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>Fecha</label>
+        <input type="date" id="dateInput">
+      </div>
+    </div>
+
+    <button class="btn primary" onclick="addEntry()">Agregar venta</button>
+  </div>
+
+  <div class="card">
+    <div class="month-nav no-print">
+      <button onclick="shiftMonth(-1)">‹</button>
+      <div class="label" id="monthLabel">—</div>
+      <button onclick="shiftMonth(1)">›</button>
+    </div>
+
+    <h2 style="margin-bottom:10px;">Resumen del mes <span class="sub" id="printMonthLabel"></span></h2>
+    <div id="brandAccordions"></div>
+
+    <div class="total-line">
+      <span>Total baterías vendidas</span>
+      <b id="monthTotal">0</b>
+    </div>
+  </div>
+
+  <div class="card no-print">
+    <details>
+      <summary>Ver movimientos y corregir cargas</summary>
+      <div id="monthEntries" style="margin-top:10px;"></div>
+    </details>
+  </div>
+
+  <div class="card">
+    <h2>Evolución mensual<span class="sub">Total de baterías vendidas por mes</span></h2>
+    <div id="evolutionBars"></div>
+  </div>
+
+  <div class="actions-bar no-print">
+    <button class="btn primary" onclick="shareMonthPDF()">📤 Compartir / Guardar PDF del mes</button>
+    <button class="btn ghost" onclick="exportCSVMonth()">Exportar este mes a CSV / Excel</button>
+  </div>
+
+</div>
+
+<script>
+/* ---------- Catálogo de códigos ---------- */
+const RAW = {
+  STRONG: [
+    ["SL046","IMPORTADOS","12V-42AH"],
+    ["SL051","IMPORTADOS","12V-50AH"],
+    ["SL045","F-KA","12V-45AH"],
+    ["SL065","NAFTA C/AIRE","12V-65AH"],
+    ["SL075","DIECEL","12V-75AH"],
+    ["SL076","S10 VIEJA","12V-80AH"],
+    ["SL080","ALTA REFORZADA","12V-80AH"],
+    ["SL089","RANGER/AMAROK 140CV","12V-90AH"],
+    ["SL090","4X4","12V-90AH"],
+    ["SL0791","CRUZE DIESEL/BORA","12V-95AH"],
+    ["SL095","SPRINTER/BMW/DAILY","12V-95AH"],
+    ["SL110","CATERPILLAR","12V-110AH"],
+    ["SL180","SERVICIO PESADO","12V-180AH"]
+  ],
+  MOURA: [
+    ["M046","FIT · M18SD","12V-40AH"],
+    ["M051","CIVIC · M22JD","12V-50AH"],
+    ["M045","FORD KA · M40FD","12V-45AH"],
+    ["M065","REFERENCIA 65AH · M20GD","12V-65AH"],
+    ["M070","REF. DIESEL CHICO · M22GD","12V-70AH"],
+    ["M075","DIESEL · M24KD","12V-75AH"],
+    ["M090","4X4 ALTA · ME90TD","12V-90AH"],
+    ["M080","RANGER NUEVA 2025 · ME80CD","12V-90AH"],
+    ["M089","RANGER/SW4/AMAROK · M28KD","12V-90AH"],
+    ["M095","SPRINTER · M-95QD","12V-95AH"],
+    ["M047","KA ALTA/COROLLA CROSS · M22ED","12V-55AH"],
+    ["M110","CATERPILLAR · ME100HA","12V-110AH"],
+    ["M160","12X160 · ME135BD","12V-160AH"],
+    ["M180","12X180 · ME150BD","12V-180AH"],
+    ["M190","12X180 · ME180BD","12V-180AH"],
+    ["M072","S10 VIEJA","12V-78AH"],
+    ["M088","RANGER ALTA","12V-90AH"]
+  ],
+  PIONEIRO: [
+    ["F24DF","FIT / Importado chico / auto asiático","12X45"],
+    ["F52DC","Importado grande / Honda Civic","12X50"],
+    ["F40DP","Kwid / Up","12X45"],
+    ["F50D","65","12X65"],
+    ["F70DG","Ranger vieja","12X85"],
+    ["F75PD","Ranger nueva 12x90 baja","12X90"],
+    ["F90CD","Alta reforzada / Hilux / SW4 / 4x4","12X90"],
+    ["F100DS","Sprinter","12X100"],
+    ["F110E","Caterpillar","12X110"],
+    ["F150DX","Camiones","12X180"]
+  ]
+};
+RAW.BATSA = RAW.STRONG.map(([code,desc,ref]) => [code.replace(/^SL/,"TL"), desc, ref]);
+
+const BRAND_ORDER = ["STRONG","BATSA","MOURA","PIONEIRO"];
+const BRAND_COLOR = { STRONG:"var(--blue)", BATSA:"var(--orange)", MOURA:"var(--aqua)", PIONEIRO:"var(--yellow)" };
+
+const CATALOG = {};
+BRAND_ORDER.forEach(b=>{
+  CATALOG[b] = RAW[b].map(([code,desc,ref])=>({code,desc,ref}));
+});
+
+/* ---------- Firebase (nube) ---------- */
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyAYoDF_hwdMg5U0ejWca6T3QXKWM2iVIAY",
+  authDomain: "contador-baterias.firebaseapp.com",
+  projectId: "contador-baterias",
+  storageBucket: "contador-baterias.firebasestorage.app",
+  messagingSenderId: "369531075444",
+  appId: "1:369531075444:web:c625c80d8700e2bedbca21"
+};
+const RETENTION_MONTHS = 4;
+let db = null;
+let firstLoad = true;
+let purgedOnce = false;
+
+/* ---------- Estado ---------- */
+let entries = [];      // {id, fecha, marca, codigo, desc, ref, cantidad}
+let selectedBrand = null;
+let currentMonth = new Date().toISOString().slice(0,7); // YYYY-MM
+let openBrand = null;
+
+const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+
+/* ---------- Init ---------- */
+function init(){
+  document.getElementById("dateInput").value = new Date().toISOString().slice(0,10);
+  const grid = document.getElementById("brandGrid");
+  grid.innerHTML = BRAND_ORDER.map(b=>`
+    <button type="button" class="brand-btn" style="--brand-color:${BRAND_COLOR[b]}" onclick="selectBrand('${b}')">
+      <span class="dot" style="background:${BRAND_COLOR[b]}"></span>${b}
+    </button>`).join("");
+  document.getElementById("importFile").addEventListener("change", importJSON);
+  renderAll();
+  initFirebaseAndSubscribe();
+}
+
+function toggleSettings(){
+  const el = document.getElementById("settingsPanel");
+  el.style.display = el.style.display === "none" ? "block" : "none";
+}
+
+function initFirebaseAndSubscribe(){
+  try{
+    firebase.initializeApp(FIREBASE_CONFIG);
+    db = firebase.firestore();
+  }catch(err){
+    document.getElementById("errorNote").style.display = "flex";
+    return;
+  }
+  document.getElementById("loadingNote").style.display = "block";
+  db.collection("ventas").onSnapshot(snapshot=>{
+    entries = snapshot.docs.map(d=>({ id:d.id, ...d.data() }));
+    document.getElementById("loadingNote").style.display = "none";
+    document.getElementById("errorNote").style.display = "none";
+    if(firstLoad){
+      firstLoad = false;
+      if(entries.length>0){
+        entries.sort((a,b)=>a.fecha.localeCompare(b.fecha));
+        currentMonth = entries[entries.length-1].fecha.slice(0,7);
+      }
+    }
+    if(!purgedOnce){
+      purgedOnce = true;
+      purgeOldCloud();
+    }
+    renderAll();
+  }, err=>{
+    document.getElementById("loadingNote").style.display = "none";
+    document.getElementById("errorNote").style.display = "flex";
+  });
+}
+
+function selectBrand(b){
+  selectedBrand = b;
+  [...document.querySelectorAll(".brand-btn")].forEach(el=>{
+    el.classList.toggle("active", el.textContent.trim()===b);
+  });
+  const sel = document.getElementById("codeSelect");
+  sel.disabled = false;
+  sel.innerHTML = CATALOG[b].map(item=>`<option value="${item.code}">${item.code} — ${item.desc}</option>`).join("");
+  updateCodeHelp();
+  sel.onchange = updateCodeHelp;
+}
+
+function updateCodeHelp(){
+  if(!selectedBrand) return;
+  const sel = document.getElementById("codeSelect");
+  const item = CATALOG[selectedBrand].find(i=>i.code===sel.value);
+  document.getElementById("codeHelp").textContent = item ? `Medida de referencia: ${item.ref}` : "";
+}
+
+function stepQty(delta){
+  const inp = document.getElementById("qtyInput");
+  let v = parseInt(inp.value||"1",10) + delta;
+  if(v<1) v=1;
+  inp.value = v;
+}
+
+/* ---------- Cargar venta ---------- */
+function addEntry(){
+  if(!selectedBrand){ alert("Elegí una marca."); return; }
+  const sel = document.getElementById("codeSelect");
+  const code = sel.value;
+  const item = CATALOG[selectedBrand].find(i=>i.code===code);
+  const cantidad = parseInt(document.getElementById("qtyInput").value||"0",10);
+  const fecha = document.getElementById("dateInput").value || new Date().toISOString().slice(0,10);
+  if(!item || !cantidad || cantidad<1){ alert("Revisá el código y la cantidad."); return; }
+  if(!db){ alert("Todavía no se conectó con la nube. Esperá un momento y volvé a intentar."); return; }
+
+  db.collection("ventas").add({
+    fecha, marca:selectedBrand, codigo:item.code, desc:item.desc, ref:item.ref, cantidad
+  }).catch(err=>{
+    alert("No se pudo guardar la venta (revisá tu conexión a internet): " + err.message);
+  });
+
+  currentMonth = fecha.slice(0,7);
+  document.getElementById("qtyInput").value = 1;
+}
+
+function deleteEntry(id){
+  if(!db) return;
+  db.collection("ventas").doc(id).delete().catch(err=>{
+    alert("No se pudo borrar (revisá tu conexión a internet): " + err.message);
+  });
+}
+
+function cutoffDate(){
+  const d = new Date();
+  d.setMonth(d.getMonth() - RETENTION_MONTHS);
+  return d.toISOString().slice(0,10);
+}
+
+function purgeOldCloud(){
+  if(!db) return;
+  const cutoff = cutoffDate();
+  const old = entries.filter(e=> e.fecha < cutoff);
+  if(old.length===0) return;
+  const batch = db.batch();
+  old.forEach(e=> batch.delete(db.collection("ventas").doc(e.id)));
+  batch.commit().then(()=>{
+    const el = document.getElementById("purgeBanner");
+    const txt = document.getElementById("purgeBannerText");
+    txt.textContent = `Se archivaron ${old.length} movimiento(s) de hace más de ${RETENTION_MONTHS} meses.`;
+    el.style.display = "flex";
+    setTimeout(()=>{ el.style.display = "none"; }, 8000);
+  }).catch(()=>{});
+}
+
+/* ---------- Navegación de mes ---------- */
+function shiftMonth(delta){
+  const [y,m] = currentMonth.split("-").map(Number);
+  const d = new Date(y, m-1+delta, 1);
+  currentMonth = d.toISOString().slice(0,7);
+  renderAll();
+}
+
+function monthLabel(key){
+  const [y,m] = key.split("-").map(Number);
+  return `${MESES[m-1]} ${y}`;
+}
+
+/* ---------- Render ---------- */
+function renderAll(){
+  document.getElementById("monthLabel").textContent = monthLabel(currentMonth);
+  document.getElementById("printMonthLabel").textContent = "— " + monthLabel(currentMonth);
+  renderMonthSummary();
+  renderMonthEntries();
+  renderEvolution();
+}
+
+function monthEntries(key){
+  return entries.filter(e=>e.fecha.slice(0,7)===key);
+}
+
+function toggleBrandAcc(brand){
+  openBrand = (openBrand === brand) ? null : brand;
+  renderMonthSummary();
+}
+
+function renderMonthSummary(){
+  const list = monthEntries(currentMonth);
+  let total = 0;
+
+  const html = BRAND_ORDER.map(brand=>{
+    const brandList = list.filter(e=>e.marca===brand);
+    const brandTotal = brandList.reduce((s,e)=>s+e.cantidad,0);
+    total += brandTotal;
+
+    const byCode = {};
+    brandList.forEach(e=>{
+      if(!byCode[e.codigo]) byCode[e.codigo] = { codigo:e.codigo, desc:e.desc, cantidad:0 };
+      byCode[e.codigo].cantidad += e.cantidad;
+    });
+    const codeRows = Object.values(byCode).sort((a,b)=>b.cantidad-a.cantidad);
+    const maxCode = Math.max(1, ...codeRows.map(r=>r.cantidad));
+    const isOpen = openBrand === brand;
+
+    const bodyHtml = codeRows.length===0
+      ? `<div class="empty">Sin ventas este mes.</div>`
+      : codeRows.map(r=>`
+          <div class="bar-row">
+            <div class="bar-label"><span>${r.codigo} · ${r.desc}</span><b>${r.cantidad}</b></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${(r.cantidad/maxCode*100).toFixed(1)}%; background:var(--blue-seq);"></div></div>
+          </div>`).join("");
+
+    return `
+      <div class="brand-acc">
+        <button type="button" class="brand-acc-header" onclick="toggleBrandAcc('${brand}')">
+          <span class="tag"><span class="dot" style="background:${BRAND_COLOR[brand]}"></span>${brand}</span>
+          <span class="acc-right"><b>${brandTotal}</b><span class="chevron">${isOpen ? "▾" : "▸"}</span></span>
+        </button>
+        <div class="brand-acc-body" style="display:${isOpen ? "block" : "none"};">${bodyHtml}</div>
+      </div>`;
+  }).join("");
+
+  document.getElementById("brandAccordions").innerHTML = html;
+  document.getElementById("monthTotal").textContent = total;
+}
+
+function renderMonthEntries(){
+  const list = monthEntries(currentMonth).slice().sort((a,b)=> b.fecha.localeCompare(a.fecha));
+  const el = document.getElementById("monthEntries");
+  if(list.length===0){
+    el.innerHTML = `<div class="empty">Sin movimientos cargados este mes.</div>`;
+    return;
+  }
+  el.innerHTML = list.map(e=>`
+    <div class="entry-row">
+      <div class="info">
+        <b>${e.codigo}</b> · ${e.marca} · cant. ${e.cantidad}<br>${formatDate(e.fecha)}
+      </div>
+      <button class="del-btn" onclick="deleteEntry('${e.id}')">Borrar</button>
+    </div>`).join("");
+}
+
+function renderEvolution(){
+  const byMonth = {};
+  entries.forEach(e=>{
+    const k = e.fecha.slice(0,7);
+    byMonth[k] = (byMonth[k]||0) + e.cantidad;
+  });
+  if(!byMonth[currentMonth]) byMonth[currentMonth] = byMonth[currentMonth] || 0;
+  const keys = Object.keys(byMonth).sort();
+  const max = Math.max(1, ...keys.map(k=>byMonth[k]));
+  const el = document.getElementById("evolutionBars");
+  if(keys.length===0){
+    el.innerHTML = `<div class="empty">Todavía no hay historial.</div>`;
+    return;
+  }
+  el.innerHTML = keys.map(k=>`
+    <div class="bar-row">
+      <div class="bar-label"><span style="text-transform:capitalize">${monthLabel(k)}${k===currentMonth?" (actual)":""}</span><b>${byMonth[k]}</b></div>
+      <div class="bar-track"><div class="bar-fill" style="width:${(byMonth[k]/max*100).toFixed(1)}%; background:var(--orange-seq);"></div></div>
+    </div>`).join("");
+}
+
+function formatDate(iso){
+  const [y,m,d] = iso.split("-");
+  return `${d}/${m}/${y}`;
+}
+
+/* ---------- Respaldo manual (.json) ---------- */
+function exportJSON(){
+  const payload = { app:"contador-mensual-baterias", version:2, exportedAt:new Date().toISOString(), entries };
+  const blob = new Blob([JSON.stringify(payload,null,2)], {type:"application/json"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `respaldo-baterias-${new Date().toISOString().slice(0,10)}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  URL.revokeObjectURL(url);
+}
+
+function importJSON(evt){
+  const file = evt.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try{
+      const data = JSON.parse(reader.result);
+      const incoming = Array.isArray(data.entries) ? data.entries : [];
+      if(incoming.length===0){ alert("El archivo no tiene movimientos para subir."); evt.target.value=""; return; }
+      if(!db){ alert("Todavía no se conectó con la nube."); evt.target.value=""; return; }
+      const batch = db.batch();
+      let count = 0;
+      incoming.forEach(e=>{
+        if(e && e.fecha && e.marca && e.codigo && e.cantidad){
+          const ref = db.collection("ventas").doc();
+          batch.set(ref, { fecha:e.fecha, marca:e.marca, codigo:e.codigo, desc:e.desc||"", ref:e.ref||"", cantidad:e.cantidad });
+          count++;
+        }
+      });
+      batch.commit().then(()=>{
+        alert(`Se subieron ${count} movimiento(s) a la nube.`);
+      }).catch(err=>{
+        alert("No se pudo subir el respaldo: " + err.message);
+      });
+    }catch(err){
+      alert("No se pudo leer el archivo. Verificá que sea un respaldo .json válido.");
+    }
+    evt.target.value = "";
+  };
+  reader.readAsText(file);
+}
+
+function exportCSVMonth(){
+  const list = monthEntries(currentMonth);
+  if(list.length===0){ alert("No hay movimientos cargados este mes."); return; }
+  const rows = [["Fecha","Marca","Codigo","Descripcion","Referencia","Cantidad"]];
+  list.forEach(e=> rows.push([e.fecha, e.marca, e.codigo, e.desc, e.ref, e.cantidad]));
+  const csv = rows.map(r=> r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n");
+  const blob = new Blob(["\ufeff"+csv], {type:"text/csv;charset=utf-8;"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `ventas-${currentMonth}.csv`;
+  document.body.appendChild(a); a.click(); a.remove();
+  URL.revokeObjectURL(url);
+}
+
+/* ---------- PDF: compartir o guardar ---------- */
+function buildMonthPDFBlob(){
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+  const list = monthEntries(currentMonth);
+  let y = 20;
+  doc.setFontSize(16);
+  doc.text("Contador Mensual de Baterías", 14, y); y += 8;
+  doc.setFontSize(12);
+  doc.text(`Resumen de ${monthLabel(currentMonth)}`, 14, y); y += 10;
+  doc.setFontSize(11);
+  let total = 0;
+  BRAND_ORDER.forEach(brand=>{
+    const brandList = list.filter(e=>e.marca===brand);
+    if(brandList.length===0) return;
+    const byCode = {};
+    brandList.forEach(e=>{
+      if(!byCode[e.codigo]) byCode[e.codigo] = { codigo:e.codigo, desc:e.desc, cantidad:0 };
+      byCode[e.codigo].cantidad += e.cantidad;
+    });
+    if(y > 265){ doc.addPage(); y = 20; }
+    doc.setFont(undefined, "bold");
+    doc.text(brand, 14, y); y += 6;
+    doc.setFont(undefined, "normal");
+    Object.values(byCode).sort((a,b)=>b.cantidad-a.cantidad).forEach(r=>{
+      if(y > 275){ doc.addPage(); y = 20; }
+      doc.text(`${r.codigo} - ${r.desc}`, 18, y);
+      doc.text(String(r.cantidad), 190, y, {align:"right"});
+      total += r.cantidad;
+      y += 6;
+    });
+    y += 4;
+  });
+  if(y > 270){ doc.addPage(); y = 20; }
+  doc.setFont(undefined, "bold");
+  doc.text("Total baterías vendidas", 14, y);
+  doc.text(String(total), 190, y, {align:"right"});
+  return doc.output("blob");
+}
+
+async function shareMonthPDF(){
+  if(!window.jspdf){ alert("No se pudo cargar el generador de PDF. Revisá tu conexión a internet."); return; }
+  const blob = buildMonthPDFBlob();
+  const filename = `resumen-baterias-${currentMonth}.pdf`;
+  try{
+    const file = new File([blob], filename, {type:"application/pdf"});
+    if(navigator.canShare && navigator.canShare({files:[file]})){
+      await navigator.share({files:[file], title:"Resumen de baterías", text:`Resumen de ${monthLabel(currentMonth)}`});
+      return;
+    }
+  }catch(err){
+    if(err && err.name === "AbortError") return;
+  }
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  URL.revokeObjectURL(url);
+}
+
+init();
+</script>
+</body>
+</html>
